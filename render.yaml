@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: smart-food-nutrition-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /login.php
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: DB_NAME
+        value: smart_food_nutrition
+      - key: DB_SSL
+        value: "true"
